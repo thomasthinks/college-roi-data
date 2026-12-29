@@ -6,7 +6,7 @@
 [![Methodology](https://img.shields.io/badge/methodology-public-111?style=flat-square)](https://le-teen.com/methodology)
 
 Clean, citable tables on the **lifetime financial return of U.S. colleges and majors** —
-30-year net present value by school and state, ROI by major category, the out-of-state
+30-year projected net value by school and state, ROI by major category, the out-of-state
 premium, and how exposed each major's career paths are to today's AI. Maintained by
 **[LE TEEN](https://le-teen.com)**, a college-ROI data project. Every number traces to a
 public source; nothing is scraped, modeled behind closed doors, or vibes.
@@ -25,8 +25,8 @@ next 30 years gets minutes. These tables exist so it can get cited instead.
 | File | Rows | What it is |
 |---|---:|---|
 | `roi-by-major-category.csv` | 19 | Cohort-weighted lifetime ROI per major category: mean/median, p25/p75 spread, % of graduates who never break even, % whose 30-year ROI is below zero (a strictly wider group — it also counts degrees that pay off only in the graduate's late fifties), median breakeven age, completion-adjusted + dropout ROI |
-| `best-value-colleges-by-state.csv` | 607 | Top institutions per U.S. state by 30-year NPV for a resident student |
-| `out-of-state-penalty.csv` | 455 | The 30-year NPV cost of attending each public flagship/university as a non-resident vs resident, with both tuition rows. 445 of the 455 admit freshmen; see [the out-of-state file](#the-out-of-state-file-455-rows-445-freshman-admitting) for the four columns that say which |
+| `best-value-colleges-by-state.csv` | 607 | Top institutions per U.S. state by 30-year projected net value for a resident student |
+| `out-of-state-penalty.csv` | 455 | The 30-year projected-net-value cost of attending each public flagship/university as a non-resident vs resident, with both tuition rows. 445 of the 455 admit freshmen; see [the out-of-state file](#the-out-of-state-file-455-rows-445-freshman-admitting) for the four columns that say which |
 | `ai-exposure-by-major.csv` | 18 | LE TEEN-derived AI applicability score per major category (occupation-weighted; **exposure, not displacement**) |
 | `institutions.csv` | 3,392 | IPEDS 2023-24 join table: UnitID, name, location, control, level, tuition (in/out-of-state), room & board, median earnings where published |
 
@@ -72,12 +72,12 @@ Full write-up: **[le-teen.com/methodology](https://le-teen.com/methodology)**.
 |---|---|---|
 | [FREOPP](https://freopp.org/projects/higher-education/) higher-ed ROI (2021 publication, ~30,000 bachelor's programs; earnings from College Scorecard cohorts 2015–17, 2022 dollars, 3% real discount rate) | Program-level lifetime ROI, aggregated by LE TEEN to major categories and institutions | CC BY 4.0 |
 | [NCES IPEDS](https://nces.ed.gov/ipeds/) 2023-24 Final | Institution identity, tuition & fees, room & board | U.S. public domain |
-| [BEA Regional Price Parities](https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area) (2023) | Cost-of-living adjustment in NPV calculations | U.S. public domain |
+| [BEA Regional Price Parities](https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area) (2023) | Cost-of-living adjustment in net value calculations | U.S. public domain |
 | Microsoft Research ["Working with AI"](https://arxiv.org/abs/2507.07935) (2025), [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) (2025-09-15), Census ACS 2022 PUMS + NCES/Census crosswalks | AI-exposure score per major | CC BY 4.0 / CC BY / public domain |
 
 **Modification notice (CC BY 4.0 §3):** the per-major ROI aggregates, per-institution
-30-year NPV figures, out-of-state deltas, and AI-exposure scores are **LE TEEN-derived**
-from the sources above (cohort weighting, CIP→SOC crosswalks, NPV joins) — they are not
+30-year projected net value figures, out-of-state deltas, and AI-exposure scores are **LE TEEN-derived**
+from the sources above (cohort weighting, CIP→SOC crosswalks, net value joins) — they are not
 original FREOPP, Microsoft, Anthropic, or federal figures. The AI metric measures how much
 of a field's work current AI is *observed reaching for* — Microsoft Research explicitly
 disclaims a job-loss reading, and so do we.
@@ -106,10 +106,10 @@ Cite the Zenodo DOI (see [Cite](#cite)). That mirror list is complete — there 
 
 Don't want CSVs? The same numbers are queryable live:
 
-- **JSON API** — free, keyless, CORS-open static JSON at [le-teen.com/api](https://le-teen.com/api): all majors/subfields, the 500 positive-NPV-envelope colleges, and the standing rankings, with an [OpenAPI 3.1 spec](https://le-teen.com/api/v1/openapi.json). Root: `https://le-teen.com/api/v1/index.json`.
+- **JSON API** — free, keyless, CORS-open static JSON at [le-teen.com/api](https://le-teen.com/api): all majors/subfields, the 500 positive-net-value-envelope colleges, and the standing rankings, with an [OpenAPI 3.1 spec](https://le-teen.com/api/v1/openapi.json). Root: `https://le-teen.com/api/v1/index.json`.
 - **MCP server** — the data as native tools for AI agents (Model Context Protocol, stdio): `npx -y college-roi-mcp` ([npm](https://www.npmjs.com/package/college-roi-mcp) · [source](https://github.com/thomasthinks/college-roi-mcp), MIT). On the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=college-roi) as `com.le-teen/college-roi-mcp` and on [Smithery](https://smithery.ai/servers/tj-r4v3/college-roi-mcp).
 
-Note the scope difference: this dataset covers all 3,392 institutions; the API/MCP college endpoints expose the 500 that clear LE TEEN's positive-NPV editorial envelope (absence there is a coverage statement, not a verdict).
+Note the scope difference: this dataset covers all 3,392 institutions; the API/MCP college endpoints expose the 500 that clear LE TEEN's positive-net-value editorial envelope (absence there is a coverage statement, not a verdict).
 
 ## Cite
 
